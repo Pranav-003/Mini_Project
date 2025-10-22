@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Project - CrowdFund Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Existing CSS styling */
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        .input-focus:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
+        .step-indicator { transition: all 0.3s ease; }
+        .step-indicator.active { background-color: #667eea; color:white; }
+        .step-indicator.completed { background-color: #10b981; color:white; }
+        .tier-card { transition: all 0.3s ease; border: 2px solid #e5e7eb; }
+        .tier-card:hover { border-color: #667eea; transform: translateY(-2px); }
+        .preview-card { background: linear-gradient(135deg,#f3f4f6 0%,#e5e7eb 100%); }
+        .success-animation { animation: successPulse 2s ease-in-out; }
+        @keyframes successPulse { 0%{transform:scale(0.8);opacity:0;} 50%{transform:scale(1.1);opacity:1;} 100%{transform:scale(1);opacity:1;} }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<header class="bg-white shadow-lg sticky top-0 z-50">
+    <!-- header content remains same -->
+</header>
+
+<div class="bg-white border-b">
+    <!-- progress steps remain same -->
+</div>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Form Section -->
+        <div class="lg:col-span-2">
+            <form action="{{ url_for('add_project') }}" method="POST" id="projectForm">
+
+                <!-- Step 1: Project Details -->
+                <div id="step1" class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Tell Us About Your Project</h2>
+                    <div class="space-y-6">
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Title *</label>
+                            <input type="text" id="projectTitle" name="title" class="w-full p-3 border border-gray-300 rounded-lg input-focus" 
+                                   placeholder="Enter your project name" maxlength="60" required>
+                            <p class="text-sm text-gray-500 mt-1">Keep it clear and compelling (60 characters max)</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                            <select id="projectCategory" name="category" class="w-full p-3 border border-gray-300 rounded-lg input-focus" required>
+                                <option value="">Select a category</option>
+                                <option value="technology">Technology</option>
+                                <option value="environment">Environment</option>
+                                <option value="education">Education</option>
+                                <option value="health">Health & Wellness</option>
+                                <option value="arts">Arts & Culture</option>
+                                <option value="games">Games</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="sports">Sports & Fitness</option>
+                                <option value="travel">Travel</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Description *</label>
+                            <textarea id="projectDescription" name="description" rows="4" class="w-full p-3 border border-gray-300 rounded-lg input-focus" 
+                                      placeholder="Describe your project in detail. What problem does it solve? What makes it unique?" required></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Funding Goal ($) *</label>
+                                <input type="number" id="fundingGoal" name="fundgoal" min="1000" class="w-full p-3 border border-gray-300 rounded-lg input-focus" placeholder="25000" required>
+                                <p class="text-sm text-gray-500 mt-1">Minimum $1,000</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Campaign Duration (days) *</label>
+                                <select id="campaignDuration" name="durationofcampaign" class="w-full p-3 border border-gray-300 rounded-lg input-focus" required>
+                                    <option value="30">30 days</option>
+                                    <option value="45">45 days</option>
+                                    <option value="60">60 days</option>
+                                    <option value="90">90 days</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Icon *</label>
+                            <div class="grid grid-cols-6 gap-3">
+                                <button type="button" onclick="selectIcon('🚀')" class="icon-option p-3 border-2 border-gray-200 rounded-lg hover:border-purple-500 transition-colors text-2xl">🚀</button>
+                                <button type="button" onclick="selectIcon('💡')" class="icon-option p-3 border-2 border-gray-200 rounded-lg hover:border-purple-500 transition-colors text-2xl">💡</button>
+                                <button type="button" onclick="selectIcon('🌱')" class="icon-option p-3 border-2 border-gray-200 rounded-lg hover:border-purple-500 transition-colors text-2xl">🌱</button>
+                                <button type="button" onclick="selectIcon('🎨')" class="icon-option p-3 border-2 border-gray-200 rounded-lg hover:border-purple-500 transition-colors text-2xl">🎨</button>
+                                <button type="button" onclick="selectIcon('🔬')" class="icon-option p-3 border-2 border-gray-200 rounded-lg hover:border-purple-500 transition-colors text-2xl">🔬</button>
+                            </div>
+                            <input type="hidden" id="selectedIcon" name="icon" value="" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Location *</label>
+                            <input type="text" id="projectLocation" name="projectlocation" class="w-full p-3 border border-gray-300 rounded-lg input-focus" 
+                                   placeholder="City, Country" required>
+                        </div>
+
+                    </div>
+                    <button type="button" onclick="nextStep(2)" class="mt-8 w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium transition-colors">Continue to Funding Tiers</button>
+                </div>
+
+                <!-- Step 2: Funding Tiers -->
+                <div id="step2" class="bg-white rounded-xl shadow-lg p-6 mb-6 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Set Your Funding Tiers</h2>
+                    <div id="tiersContainer" class="space-y-4">
+                        <!-- Tier cards will be appended here -->
+                    </div>
+                    <button type="button" onclick="addTier()" class="mt-4 px-4 py-2 bg-green-500 text-white rounded-lg">Add Tier</button>
+                    <div class="mt-6 flex justify-between">
+                        <button type="button" onclick="prevStep(1)" class="px-4 py-2 bg-gray-300 rounded-lg">Back</button>
+                        <button type="button" onclick="nextStep(3)" class="px-4 py-2 bg-purple-600 text-white rounded-lg">Continue to Review</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review & Launch -->
+                <div id="step3" class="bg-white rounded-xl shadow-lg p-6 mb-6 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Review Your Project</h2>
+                    <div>
+                        <label>
+                            <input type="checkbox" id="agreeTerms" class="mr-2">
+                            I agree to the Terms of Service and Creator Guidelines
+                        </label>
+                    </div>
+                    <button type="button" onclick="launchProject()" class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg">Launch Project</button>
+                </div>
+
+                <!-- Hidden input for tiers JSON -->
+                <input type="hidden" name="tiers_json" id="tiers_json" value="">
+
+            </form>
+        </div>
+
+        <!-- Preview Section remains same -->
+        <div class="lg:col-span-1">
+            <!-- Live Preview panel remains same -->
+        </div>
+    </div>
+</main>
+
+<script>
+    // Step navigation
+    function nextStep(step) {
+        document.querySelectorAll('[id^="step"]').forEach(s => s.classList.add('hidden'));
+        document.getElementById('step' + step).classList.remove('hidden');
+    }
+    function prevStep(step) {
+        nextStep(step);
+    }
+
+    // Icon selection
+    function selectIcon(icon) {
+        document.getElementById('selectedIcon').value = icon;
+    }
+
+    // Tier management
+    function addTier() {
+        const container = document.getElementById('tiersContainer');
+        const index = container.children.length;
+        const tierCard = document.createElement('div');
+        tierCard.className = 'tier-card p-4 rounded-lg border';
+        tierCard.innerHTML = `
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label>Tier Title</label>
+                    <input type="text" class="tier-title w-full p-2 border rounded-lg" placeholder="Silver Tier" required>
+                </div>
+                <div>
+                    <label>Amount ($)</label>
+                    <input type="number" class="tier-amount w-full p-2 border rounded-lg" placeholder="50" required>
+                </div>
+            </div>
+            <div class="mt-2">
+                <label>Reward</label>
+                <input type="text" class="tier-reward w-full p-2 border rounded-lg" placeholder="Sticker Pack" required>
+            </div>
+            <div class="mt-2">
+                <label>Delivery Time</label>
+                <input type="text" class="tier-delivery w-full p-2 border rounded-lg" placeholder="2 weeks" required>
+            </div>
+            <button type="button" onclick="removeTier(this)" class="mt-2 px-2 py-1 bg-red-500 text-white rounded-lg">Remove Tier</button>
+        `;
+        container.appendChild(tierCard);
+    }
+
+    function removeTier(btn) {
+        btn.parentElement.remove();
+    }
+
+    // Launch project
+    function launchProject() {
+        if (!document.getElementById('agreeTerms').checked) {
+            alert('Please agree to the Terms of Service and Creator Guidelines');
+            return;
+        }
+
+        // Collect tiers data into JSON
+        const tiers = [];
+        document.querySelectorAll('.tier-card').forEach(tier => {
+            tiers.push({
+                title: tier.querySelector('.tier-title').value.trim(),
+                amount: parseFloat(tier.querySelector('.tier-amount').value),
+                reward: tier.querySelector('.tier-reward').value.trim(),
+                delivery: tier.querySelector('.tier-delivery').value.trim()
+            });
+        });
+        document.getElementById('tiers_json').value = JSON.stringify(tiers);
+
+        // Submit the form
+        document.getElementById('projectForm').submit();
+    }
+</script>
+
+</body>
+</html>

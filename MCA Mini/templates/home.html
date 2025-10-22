@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowdFund Pro - Innovative Project Funding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981, #059669);
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(5px);
+        }
+        .disabled-btn {
+            background-color: #9ca3af !important;
+            cursor: not-allowed !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-xl">CF</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">CrowdFund Pro</h1>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="{{ url_for('home') }}" class="text-gray-900 font-medium hover:text-purple-600">Home</a>
+                    <a href="{{ url_for('home') }}#projects" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">Projects</a>
+                    <a href="{{ url_for('about') }}" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">About</a>
+                </nav>
+                
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dashboard Button -->
+                    <a href="{{ url_for('dashboard') }}" 
+                    class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                    Dashboard
+                    </a>
+
+                    <!-- Logout -->
+                    <a href="{{ url_for('logout') }}" 
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-md">
+                    Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6 fade-in">Fund the Future Today</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto fade-in">Discover innovative projects, support creative minds, and be part of groundbreaking ideas that shape tomorrow.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <button onclick="scrollToProjects()" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Explore Projects
+                </button>
+                <button onclick="window.location.href='/start-project'" 
+        class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+    Start a Project
+</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="totalFunded">$50000</div>
+                    <div class="text-gray-600">Total Funded</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="projectsLaunched">6</div>
+                    <div class="text-gray-600">Projects Launched</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="successRate">100%</div>
+                    <div class="text-gray-600">Success Rate</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="happyBackers">5</div>
+                    <div class="text-gray-600">Happy Backers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+<section id="projects" class="py-12 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">Discover Projects</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for project in projects %}
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition duration-300 card-hover flex flex-col">
+
+        <!-- Card Header -->
+        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 p-4">
+          <h3 class="text-xl font-semibold text-white truncate">{{ project.title }}</h3>
+          <p class="text-sm text-purple-100">{{ project.category }}</p>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6 flex flex-col flex-grow">
+          <p class="text-gray-700 text-sm mb-4 line-clamp-3">{{ project.description }}</p>
+
+          <!-- Project Info -->
+          <div class="text-sm text-gray-600 space-y-1 mb-4">
+            <p><strong>Goal:</strong> ${{ "%.2f"|format(project.goal) }}</p>
+            <p><strong>Duration:</strong> {{ project.duration }} days</p>
+            <p><strong>Status:</strong> 
+              {% if project.status == 'Completed' %}
+                <span class="text-green-600 font-semibold">Completed</span>
+              {% else %}
+                <span class="text-blue-600 font-semibold">Active</span>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+            <div class="bg-purple-600 h-4 rounded-full transition-all duration-500 progress-bar" id="progress-{{ project.id }}"
+                 style="width: {{ project.progress }}%"></div>
+          </div>
+
+          <div class="flex justify-between text-sm text-gray-600">
+            <span id="donated-{{ project.id }}">${{ "%.2f"|format(project.donated) }} raised</span>
+            <span>Goal: ${{ "%.2f"|format(project.goal) }}</span>
+          </div>
+
+          <!-- Fund Button (Disabled if Completed) -->
+          {% if project.status == 'Completed' %}
+            <button disabled
+              class="mt-4 w-full inline-flex justify-center items-center bg-gray-400 text-white font-medium py-2 px-4 rounded-lg shadow-md cursor-not-allowed">
+              ✅ Funding Completed
+            </button>
+          {% else %}
+            <a href="{{ url_for('payment', project=project.id, amount=project.goal) }}"
+               class="mt-4 w-full inline-flex justify-center items-center bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition text-center">
+              💸 Fund This Project
+            </a>
+          {% endif %}
+        </div>
+
+      </div>
+      {% else %}
+      <p class="col-span-3 text-gray-500 text-center">No projects available yet. Be the first to start one!</p>
+      {% endfor %}
+    </div>
+
+    <!-- View More Button -->
+    <div class="text-center mt-12">
+        <button onclick="loadMoreProjects()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+            View More Projects
+        </button>
+    </div>
+  </div>
+</section>
+
+<script>
+    function scrollToProjects() {
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function loadMoreProjects() {
+        alert('Loading more projects... This feature will show additional innovative projects to support!');
+    }
+
+    // Live Progress Bar Update
+    async function updateProgressBars() {
+        try {
+            const res = await fetch("/projects-progress");
+            const data = await res.json();
+            data.forEach(project => {
+                const progressElem = document.getElementById(`progress-${project.id}`);
+                const donatedElem = document.getElementById(`donated-${project.id}`);
+                if (progressElem && donatedElem) {
+                    const progressPercent = Math.min(100, (project.donated / project.goal) * 100);
+                    progressElem.style.width = progressPercent + "%";
+                    donatedElem.textContent = `$${project.donated.toFixed(2)} raised`;
+                }
+            });
+        } catch (err) {
+            console.error("Error updating progress bars:", err);
+        }
+    }
+
+    setInterval(updateProgressBars, 5000);
+</script>
+</body>
+</html>

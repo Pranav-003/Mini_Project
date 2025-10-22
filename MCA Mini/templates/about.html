@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CrowdFund Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        .team-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .value-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-xl">CF</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">CrowdFund Pro</h1>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="{{ url_for('home') }}" class="text-gray-900 font-medium hover:text-purple-600">Home</a>
+                    <a href="{{ url_for('home') }}#projects" class="text-gray-700 hover:text-purple-600 font-medium transition-colors">Projects</a>
+                    <a href="about.html" class="text-purple-600 font-medium">About</a>
+                </nav>
+                
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <a href="{{ url_for('logout') }}"class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-md">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="floating absolute top-10 left-10 text-6xl">💡</div>
+            <div class="floating absolute top-20 right-20 text-4xl" style="animation-delay: 1s;">🚀</div>
+            <div class="floating absolute bottom-20 left-20 text-5xl" style="animation-delay: 2s;">🌟</div>
+            <div class="floating absolute bottom-10 right-10 text-3xl" style="animation-delay: 0.5s;">⭐</div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 fade-in">About CrowdFund Pro</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto fade-in" style="animation-delay: 0.2s;">
+                We're on a mission to democratize innovation by connecting visionary creators with passionate supporters worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in" style="animation-delay: 0.4s;">
+                <button onclick="scrollToMission()" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Our Mission
+                </button>
+                <button onclick="scrollToTeam()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    Meet Our Team
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-4xl md:text-5xl font-bold text-purple-600 mb-2 counter" data-target="2500000">$50000</div>
+                    <div class="text-gray-600 font-medium">Total Funded</div>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl md:text-5xl font-bold text-purple-600 mb-2 counter" data-target="1247">6</div>
+                    <div class="text-gray-600 font-medium">Projects Launched</div>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl md:text-5xl font-bold text-purple-600 mb-2 counter" data-target="89">100%</div>
+                    <div class="text-gray-600 font-medium">Success Rate</div>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-4xl md:text-5xl font-bold text-purple-600 mb-2 counter" data-target="25000">5</div>
+                    <div class="text-gray-600 font-medium">Happy Backers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-left">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        At CrowdFund Pro, we believe that great ideas shouldn't be limited by traditional funding barriers. 
+                        Our mission is to create a platform where innovation thrives, dreams become reality, and communities 
+                        come together to support the next generation of breakthrough projects.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        We're not just a crowdfunding platform – we're a catalyst for change, a bridge between visionaries 
+                        and supporters, and a community that celebrates the power of collective action.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-700 font-medium">Democratize access to funding</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-700 font-medium">Foster innovation and creativity</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-gray-700 font-medium">Build supportive communities</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-purple-400 to-indigo-600 rounded-2xl p-8 text-white">
+                            <div class="text-6xl mb-4">🎯</div>
+                            <h3 class="text-2xl font-bold mb-4">Our Vision</h3>
+                            <p class="text-lg opacity-90">
+                                To become the world's most trusted platform for bringing innovative ideas to life, 
+                                where every creator has the opportunity to turn their vision into reality.
+                            </p>
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-6 shadow-xl">
+                            <div class="text-3xl mb-2">🌍</div>
+                            <div class="text-sm font-semibold text-gray-900">Global Impact</div>
+                            <div class="text-xs text-gray-600">50+ Countries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Journey</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">From a simple idea to a global platform empowering thousands of creators</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full timeline-line rounded-full"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <!-- 2020 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-8 text-right slide-in-left">
+                            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                                <div class="text-purple-600 font-bold text-lg mb-2">2020</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">The Beginning</h3>
+                                <p class="text-gray-600">Founded by a team of entrepreneurs who experienced firsthand the challenges of traditional funding</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-600 rounded-full border-4 border-white"></div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2021 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-600 rounded-full border-4 border-white"></div>
+                        <div class="flex-1 pl-8 slide-in-right">
+                            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                                <div class="text-purple-600 font-bold text-lg mb-2">2021</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Platform Launch</h3>
+                                <p class="text-gray-600">Officially launched with our first 100 projects and $500K in total funding</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2022 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-8 text-right slide-in-left">
+                            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                                <div class="text-purple-600 font-bold text-lg mb-2">2022</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Global Expansion</h3>
+                                <p class="text-gray-600">Expanded to 25 countries and reached $5M in total funding with 500+ successful projects</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-600 rounded-full border-4 border-white"></div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2023 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-600 rounded-full border-4 border-white"></div>
+                        <div class="flex-1 pl-8 slide-in-right">
+                            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                                <div class="text-purple-600 font-bold text-lg mb-2">2023</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Innovation Hub</h3>
+                                <p class="text-gray-600">Launched creator tools, mentorship programs, and reached 1000+ successful projects</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-8 text-right slide-in-left">
+                            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                                <div class="text-purple-600 font-bold text-lg mb-2">2024</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Leading the Future</h3>
+                                <p class="text-gray-600">Now serving 50+ countries with $2.5M+ funded and an 89% success rate</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-600 rounded-full border-4 border-white pulse-slow"></div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Meet Our Team</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">The passionate individuals behind CrowdFund Pro's success</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-64 bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+                        <div class="text-8xl">👨‍💼</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Alex Rodriguez</h3>
+                        <p class="text-purple-600 font-medium mb-3">CEO & Co-Founder</p>
+                        <p class="text-gray-600 text-sm mb-4">Former tech entrepreneur with 15+ years of experience in startup funding and platform development.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <span class="text-xs">in</span>
+                            </button>
+                            <button class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <span class="text-xs">tw</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in" style="animation-delay: 0.1s;">
+                    <div class="h-64 bg-gradient-to-br from-pink-400 to-red-500 flex items-center justify-center">
+                        <div class="text-8xl">👩‍💻</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Sarah Chen</h3>
+                        <p class="text-purple-600 font-medium mb-3">CTO & Co-Founder</p>
+                        <p class="text-gray-600 text-sm mb-4">Full-stack developer and AI specialist who built our platform's core technology and security infrastructure.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <span class="text-xs">in</span>
+                            </button>
+                            <button class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-gray-900 transition-colors">
+                                <span class="text-xs">gh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in" style="animation-delay: 0.2s;">
+                    <div class="h-64 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+                        <div class="text-8xl">👨‍🎨</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Marcus Johnson</h3>
+                        <p class="text-purple-600 font-medium mb-3">Head of Design</p>
+                        <p class="text-gray-600 text-sm mb-4">Award-winning UX designer focused on creating intuitive experiences that connect creators with their communities.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center text-white hover:bg-pink-600 transition-colors">
+                                <span class="text-xs">dr</span>
+                            </button>
+                            <button class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <span class="text-xs">tw</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in" style="animation-delay: 0.3s;">
+                    <div class="h-64 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                        <div class="text-8xl">👩‍📊</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Emily Watson</h3>
+                        <p class="text-purple-600 font-medium mb-3">Head of Marketing</p>
+                        <p class="text-gray-600 text-sm mb-4">Growth marketing expert who helps creators reach their funding goals through strategic campaigns and community building.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <span class="text-xs">in</span>
+                            </button>
+                            <button class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <span class="text-xs">tw</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 5 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in" style="animation-delay: 0.4s;">
+                    <div class="h-64 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
+                        <div class="text-8xl">👨‍💼</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">David Kim</h3>
+                        <p class="text-purple-600 font-medium mb-3">Head of Operations</p>
+                        <p class="text-gray-600 text-sm mb-4">Operations specialist ensuring smooth platform performance and exceptional creator support experiences.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <span class="text-xs">in</span>
+                            </button>
+                            <button class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <span class="text-xs">tw</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 6 -->
+                <div class="team-card rounded-xl shadow-lg overflow-hidden card-hover fade-in" style="animation-delay: 0.5s;">
+                    <div class="h-64 bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center">
+                        <div class="text-8xl">👩‍⚖️</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Lisa Thompson</h3>
+                        <p class="text-purple-600 font-medium mb-3">Head of Legal & Compliance</p>
+                        <p class="text-gray-600 text-sm mb-4">Legal expert ensuring platform security, regulatory compliance, and protecting both creators and backers.</p>
+                        <div class="flex space-x-3">
+                            <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                <span class="text-xs">in</span>
+                            </button>
+                            <button class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                <span class="text-xs">tw</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Values</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">The principles that guide everything we do</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div class="text-center fade-in">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">🤝</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Trust & Transparency</h3>
+                    <p class="text-gray-600">We believe in open communication, honest practices, and building trust between creators and backers.</p>
+                </div>
+                
+                <!-- Value 2 -->
+                <div class="text-center fade-in" style="animation-delay: 0.1s;">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">🚀</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Innovation First</h3>
+                    <p class="text-gray-600">We constantly evolve our platform to provide cutting-edge tools and features for our community.</p>
+                </div>
+                
+                <!-- Value 3 -->
+                <div class="text-center fade-in" style="animation-delay: 0.2s;">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">🌍</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Global Impact</h3>
+                    <p class="text-gray-600">We're committed to supporting projects that make a positive difference in the world.</p>
+                </div>
+                
+                <!-- Value 4 -->
+                <div class="text-center fade-in" style="animation-delay: 0.3s;">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">💪</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Empowerment</h3>
+                    <p class="text-gray-600">We empower creators with the tools, resources, and support they need to succeed.</p>
+                </div>
+                
+                <!-- Value 5 -->
+                <div class="text-center fade-in" style="animation-delay: 0.4s;">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Excellence</h3>
+                    <p class="text-gray-600">We strive for excellence in everything we do, from platform performance to customer support.</p>
+                </div>
+                
+                <!-- Value 6 -->
+                <div class="text-center fade-in" style="animation-delay: 0.5s;">
+                    <div class="value-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-white">❤️</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Community</h3>
+                    <p class="text-gray-600">We foster a supportive community where creators and backers can connect and collaborate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">What People Say</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Hear from creators and backers who've experienced success on our platform</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card rounded-xl shadow-lg p-6 card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white text-xl">👩‍🚀</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Maria Santos</h4>
+                            <p class="text-sm text-gray-600">Tech Startup Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"CrowdFund Pro helped me raise $50K for my AI-powered app. The platform's tools and community support were incredible!"</p>
+                    <div class="flex text-yellow-400">
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card rounded-xl shadow-lg p-6 card-hover fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-500 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white text-xl">👨‍🎨</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">James Wilson</h4>
+                            <p class="text-sm text-gray-600">Product Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"As a backer, I love discovering innovative projects here. I've supported 15+ projects and received amazing rewards!"</p>
+                    <div class="flex text-yellow-400">
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card rounded-xl shadow-lg p-6 card-hover fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-red-500 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white text-xl">👩‍🔬</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Dr. Rachel Green</h4>
+                            <p class="text-sm text-gray-600">Environmental Scientist</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"My eco-friendly packaging project exceeded its goal by 200%! The platform's reach and creator support are unmatched."</p>
+                    <div class="flex text-yellow-400">
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Join Our Community?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Whether you're a creator with a groundbreaking idea or a supporter looking to back the next big thing, 
+                we're here to help you succeed.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="window.location.href='start-project.html'" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Start Your Project
+                </button>
+                <button onclick="window.location.href='index.html#projects'" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    Explore Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center mr-2">
+                            <span class="text-white font-bold">CF</span>
+                        </div>
+                        <span class="text-xl font-bold">CrowdFund Pro</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Empowering innovation through community funding.</p>
+                    <div class="flex space-x-4">
+                        <button class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-colors">
+                            <span class="text-sm">tw</span>
+                        </button>
+                        <button class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-colors">
+                            <span class="text-sm">fb</span>
+                        </button>
+                        <button class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition-colors">
+                            <span class="text-sm">in</span>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html#how-it-works" class="hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Success Stories</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Fees</a></li>
+                        <li><a href="start-project.html" class="hover:text-white transition-colors">Start a Project</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Creator Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">&copy; 2024 CrowdFund Pro. All rights reserved.</p>
+                    <div class="flex space-x-6 text-gray-400">
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functions
+        function scrollToMission() {
+            document.getElementById('mission').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTeam() {
+            document.getElementById('team').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openDashboard() {
+            alert('Dashboard feature - This would open your project dashboard with analytics and management tools.');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('Logging out... You will be redirected to the login page.');
+            }
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        if (counter.textContent.includes('$')) {
+                            counter.textContent = '$' + Math.floor(current).toLocaleString();
+                        } else if (counter.textContent.includes('%')) {
+                            counter.textContent = Math.floor(current) + '%';
+                        } else {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                        }
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        if (counter.textContent.includes('$')) {
+                            counter.textContent = '$' + target.toLocaleString();
+                        } else if (counter.textContent.includes('%')) {
+                            counter.textContent = target + '%';
+                        } else {
+                            counter.textContent = target.toLocaleString();
+                        }
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Intersection Observer for animations
+        const observeroptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        constobserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    
+                    // Trigger counter animation when stats section is visible
+                    if (entry.target.querySelector('.counter')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observe elements for animation
+            const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .card-hover');
+            animatedElements.forEach(el => observer.observe(el));
+            
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.gradient-bg');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'974104f227ce936b',t:'MTc1NjAxOTMxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+

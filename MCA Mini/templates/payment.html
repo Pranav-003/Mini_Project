@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fund Project - CrowdFund Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.input-focus:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<header class="bg-white shadow-lg sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-gray-900">CrowdFund Pro</h1>
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+<!-- Payment Form -->
+<div class="lg:col-span-2">
+<form action="{{ url_for('process_payment') }}" method="POST" class="bg-white rounded-xl shadow-lg p-6 space-y-6">
+    <!-- ✅ Hidden input for project_id -->
+    <input type="hidden" name="project_id" value="{{ project_id }}">
+
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Complete Your Contribution</h2>
+
+    <div class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Contributor Name</label>
+            <input type="text" name="contributorName" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Project Name</label>
+            <input type="text" name="projectName" value="{{ project_name }}" readonly class="input-focus w-full p-3 border rounded-lg">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Amount ($)</label>
+            <input type="number" name="amount" id="amount" min="1" value="{{ amount }}" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Reward Tier</label>
+            <input type="text" name="rewardTier" id="rewardTier" readonly class="input-focus w-full p-3 border rounded-lg bg-gray-100">
+        </div>
+    </div>
+
+    <h3 class="text-lg font-semibold text-gray-900">Credit Card Details</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+            <input type="text" name="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+            <input type="text" name="expiryDate" maxlength="5" placeholder="MM/YY" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+            <input type="text" name="cvv" maxlength="4" placeholder="123" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+        <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name</label>
+            <input type="text" name="cardholderName" class="input-focus w-full p-3 border rounded-lg" required>
+        </div>
+    </div>
+
+    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition-colors">
+        Complete Contribution
+    </button>
+</form>
+</div>
+
+<!-- Order Summary -->
+<div class="lg:col-span-1 bg-white rounded-xl shadow-lg p-6 sticky top-8 space-y-4">
+    <h3 class="text-xl font-bold text-gray-900 mb-4">Order Summary</h3>
+    <div class="flex justify-between"><span>Project</span><span id="summaryProject">{{ project_name }}</span></div>
+    <div class="flex justify-between"><span>Contributor</span><span id="summaryContributor">-</span></div>
+    <div class="flex justify-between"><span>Amount</span><span id="summaryAmount">${{ amount }}</span></div>
+    <div class="flex justify-between"><span>Reward Tier</span><span id="summaryReward">-</span></div>
+    <div class="border-t pt-2 flex justify-between font-bold text-purple-600">
+        <span>Total</span><span id="summaryTotal">${{ amount }}</span>
+    </div>
+</div>
+
+</div>
+</main>
+
+<script>
+const amountInput = document.getElementById('amount');
+const rewardTierInput = document.getElementById('rewardTier');
+const summaryAmount = document.getElementById('summaryAmount');
+const summaryReward = document.getElementById('summaryReward');
+const summaryTotal = document.getElementById('summaryTotal');
+const contributorInput = document.querySelector('input[name="contributorName"]');
+
+function updateRewardTier() {
+    const amt = parseFloat(amountInput.value) || 0;
+    let tier = "No Reward";
+    if (amt >= 100 && amt < 500) tier = "Basic Tier";
+    else if (amt >= 500 && amt < 1000) tier = "Premium Tier";
+    else if (amt >= 1000) tier = "Deluxe Tier";
+    rewardTierInput.value = tier;
+    summaryReward.textContent = tier;
+    summaryAmount.textContent = `$${amt.toFixed(2)}`;
+    summaryTotal.textContent = `$${amt.toFixed(2)}`;
+}
+
+amountInput.addEventListener('input', updateRewardTier);
+contributorInput.addEventListener('input', () => {
+    document.getElementById('summaryContributor').textContent = contributorInput.value || '-';
+});
+
+document.addEventListener('DOMContentLoaded', updateRewardTier);
+</script>
+
+</body>
+</html>

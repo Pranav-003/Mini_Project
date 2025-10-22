@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CrowdFund Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { box-sizing: border-box; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center mr-3">
+                    <span class="text-white font-bold text-sm">CF</span>
+                </div>
+                <h1 class="text-xl font-bold text-gray-900">CrowdFund Pro</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center" id="userAvatar">
+                        <span class="text-purple-600 font-semibold text-sm">👤</span>
+                    </div>
+                    <span class="text-gray-700 font-medium user-name" id="userName">Loading...</span>
+                </div>
+                <button onclick="goHome()" class="text-purple-600 hover:text-purple-700 font-medium">Home</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Welcome Section -->
+        <div class="gradient-bg rounded-xl p-6 text-white mb-6">
+            <h2 class="text-2xl font-bold mb-2" id="welcomeMsg">Welcome back!</h2>
+            <p class="opacity-90">Here's your crowdfunding overview</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-lg p-4 shadow-sm card-hover">
+                <div id="projectsBacked" class="text-2xl font-bold text-purple-600">0</div>
+                <div class="text-sm text-gray-600">Projects Backed</div>
+                <div class="text-xs text-green-600 mt-1" id="projectsBackedDelta">+0 this month</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm card-hover">
+                <div id="totalInvested" class="text-2xl font-bold text-green-600">$0</div>
+                <div class="text-sm text-gray-600">Total Invested</div>
+                <div class="text-xs text-green-600 mt-1" id="totalInvestedDelta">+$0 this month</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm card-hover">
+                <div id="rewardsEarned" class="text-2xl font-bold text-blue-600">0</div>
+                <div class="text-sm text-gray-600">Rewards Earned</div>
+                <div class="text-xs text-blue-600 mt-1" id="rewardsPending">0 pending delivery</div>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm card-hover">
+                <div id="successRate" class="text-2xl font-bold text-amber-600">0%</div>
+                <div class="text-sm text-gray-600">Success Rate</div>
+                <div class="text-xs text-amber-600 mt-1" id="successRateInfo">0 of 0 funded</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Backed Projects -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-lg font-semibold mb-4">Your Backed Projects</h3>
+                <div class="space-y-4" id="backedProjects">
+                    <!-- Projects will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-lg font-semibold mb-4">Recent Activities</h3>
+                <div class="space-y-3" id="recentActivities">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-6 bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="window.location.href='/projects'" class="p-4 border border-purple-200 rounded-lg hover:bg-purple-50 text-left">
+                    <div class="font-medium text-purple-600">🔍 Discover Projects</div>
+                    <div class="text-sm text-gray-600">Find new projects to support</div>
+                </button>
+                <button onclick="window.location.href='/start-project'" class="p-4 border border-green-200 rounded-lg hover:bg-green-50 text-left">
+                    <div class="font-medium text-green-600">➕ Start Project</div>
+                    <div class="text-sm text-gray-600">Launch your campaign</div>
+                </button>
+                <button onclick="showRewards()" class="p-4 border border-blue-200 rounded-lg hover:bg-blue-50 text-left">
+                    <div class="font-medium text-blue-600">🎁 View Rewards</div>
+                    <div class="text-sm text-gray-600">Track your rewards</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = "{{ url_for('home') }}";
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'Funded': 'bg-green-100 text-green-800',
+                'Active': 'bg-blue-100 text-blue-800',
+                'Shipped': 'bg-purple-100 text-purple-800'
+            };
+            return colors[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function populateBackedProjects(projects) {
+            const container = document.getElementById('backedProjects');
+            if (!projects.length) {
+                container.innerHTML = `<div class="text-gray-500 text-center py-6">You haven't backed any projects yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = projects.map(project => {
+                const progress = project.goal > 0
+                    ? (project.total_donated / project.goal) * 100
+                    : 0;
+                return `
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🌟</span>
+                            <div>
+                                <div class="font-medium text-gray-900">${project.project_name}</div>
+                                <div class="text-sm text-gray-600">Invested: $${project.amount.toFixed(2)}</div>
+                                <div class="w-40 bg-gray-200 rounded-full h-2 mt-1">
+                                    <div class="bg-purple-500 h-2 rounded-full" style="width: ${Math.min(progress, 100)}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(project.status || '')}">${project.status || 'Active'}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateRecentActivities(activities) {
+            const container = document.getElementById('recentActivities');
+            if (!activities.length) {
+                container.innerHTML = `<div class="text-gray-500 text-center py-4">No recent activity yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = activities.map(activity => `
+                <div class="flex items-start p-3 bg-gray-50 rounded-lg">
+                    <span class="text-lg mr-3">🔹</span>
+                    <div>
+                        <div class="text-sm font-medium text-gray-900">${activity.activity}</div>
+                        <div class="text-xs text-gray-500">${activity.date}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showRewards() {
+            alert('🎁 Rewards feature coming soon!');
+        }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/dashboard-data');
+                if (!response.ok) throw new Error('Failed to fetch dashboard data');
+                const data = await response.json();
+
+                document.getElementById('userName').textContent = data.user_name;
+                document.getElementById('welcomeMsg').textContent = `Welcome back, ${data.user_name}!`;
+                document.getElementById('totalInvested').textContent = `$${data.total_invested.toFixed(2)}`;
+                document.getElementById('projectsBacked').textContent = data.invested_projects.length;
+
+                populateBackedProjects(data.invested_projects);
+                populateRecentActivities(data.activities);
+
+                document.getElementById('rewardsEarned').textContent =
+                    data.activities.filter(a => a.activity.toLowerCase().includes('reward')).length;
+                document.getElementById('successRate').textContent = '85%';
+                document.getElementById('successRateInfo').textContent = `${data.invested_projects.length} of ${data.invested_projects.length} funded`;
+
+                // Update progress bars dynamically every 5s
+                setInterval(() => loadDashboard(), 5000);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>
